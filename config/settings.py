@@ -150,7 +150,8 @@ if DB_ENGINE == "postgresql":
             "CONN_MAX_AGE": 60,  # keep-alive
             "OPTIONS": {'sslmode': os.getenv("DB_SSL_MODE", "verify-full"),
                         'sslrootcert': DB_SSL_ROOT_CERT,
-                        },  # add sslmode in prod, e.g., {"sslmode": "require"}        }
+                        },  # add sslmode in prod, e.g., {"sslmode": "require"}        
+            }
     }
 else:
     DATABASES = {
