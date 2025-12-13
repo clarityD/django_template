@@ -11,7 +11,7 @@ warn() { echo "[bootstrap] ⚠️ WARN: $*" >&2; }
 # ===============================
 # Step 0: Load external variables
 # ===============================
-VARS_FILE="./certs/bootstrap.vars"
+VARS_FILE="./bootstrap.env"
 [[ -f "$VARS_FILE" ]] || die "Missing bootstrap.vars"
 set -a
 source "$VARS_FILE"
