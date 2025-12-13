@@ -73,6 +73,7 @@ db/*
 
 # Track Schema Changes
 !db/pg_dump_blog_db_schema_only_current.sql
+!db/.gitkeep
 
 # Flask stuff:
 instance/

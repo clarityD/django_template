@@ -42,9 +42,10 @@ echo "ℹ️ Step 1: Preflight checks"
 [[ -d certs ]] || die "certs directory missing"
 
 [[ -d templates ]] || warn "templates missing"
-[[ -d staticfiles ]] || warn "staticfiles missing"
 [[ -d media ]] || warn "media missing"
 [[ -d static ]] || warn "static missing"
+[[ -d db ]] || warn "static missing"
+
 
 command -v pyenv >/dev/null 2>&1 || die "pyenv not installed"
 
