@@ -112,6 +112,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 # ==============================================================
 
+DB_ROLE = os.getenv("DB_ROLE", "app").lower()
+
 CERTS_SOURCE = Path(os.environ.get("CERTS_SOURCE", BASE_DIR / "certs"))
 
 DB_SSL_ROOT_CERT = CERTS_SOURCE / os.environ.get("DB_SSL_ROOT_CERT", "postgres_root_ca.pem")
