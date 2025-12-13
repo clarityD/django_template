@@ -143,13 +143,14 @@ if DB_ENGINE == "postgresql":
         "default": {
             "ENGINE": "django.db.backends.postgresql",
             "NAME": os.getenv("DB_NAME", ""),
-            "USER": os.getenv("DB_USER", ""),
-            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "USER": DB_USER or "",
+            "PASSWORD": DB_PASS or "",
             "HOST": os.getenv("DB_HOST", "127.0.0.1"),
             "PORT": os.getenv("DB_PORT", "5432"),
             "CONN_MAX_AGE": 60,  # keep-alive
-            "OPTIONS": {},       # add sslmode in prod, e.g., {"sslmode": "require"}
-        }
+            "OPTIONS": {'sslmode': os.getenv("DB_SSL_MODE", "verify-full"),
+                        'sslrootcert': DB_SSL_ROOT_CERT,
+                        },  # add sslmode in prod, e.g., {"sslmode": "require"}        }
     }
 else:
     DATABASES = {
