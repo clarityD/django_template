@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from config.middleware import SetActorGUCs
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 
@@ -83,6 +84,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "config.middleware.rls_guc.SetActorGUCs",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -113,8 +115,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 CERTS_SOURCE = Path(os.environ.get("CERTS_SOURCE", BASE_DIR / "certs"))
 
 DB_SSL_ROOT_CERT = CERTS_SOURCE / os.environ.get("DB_SSL_ROOT_CERT", "postgres_root_ca.pem")
-DB_SSL_CERT = CERTS_SOURCE / os.environ.get("DB_SSL_CERT", "localhost.crt")
-DB_SSL_KEY = CERTS_SOURCE / os.environ.get("DB_SSL_KEY", "localhost.key")
+DB_SSL_CERT = CERTS_SOURCE / os.environ.get("DB_SSL_CERT", "postgres-server.crt")
+DB_SSL_KEY = CERTS_SOURCE / os.environ.get("DB_SSL_KEY", "postgres-server.key")
 
 
 DB_ENGINE = os.getenv("DB_ENGINE", "sqlite3").lower()
@@ -139,16 +141,14 @@ if DB_ENGINE == "postgresql":
         "default": {
             "ENGINE": "django.db.backends.postgresql",
             "NAME": os.getenv("DB_NAME", ""),
-            "USER": DB_USER or "",
-            "PASSWORD": DB_PASS or "",
-            "HOST": os.getenv("DB_HOST", "localhost"),  # IP address / domain
-            "PORT": os.getenv("DB_PORT", "5432"),       # PostgreSQL default port
-            "AUTOCOMMIT": True,                         # True by default for Django but this is explicit
-            "OPTIONS":  {'sslmode': os.getenv("DB_SSL_MODE", "verify-full"),
-                         'sslrootcert': DB_SSL_ROOT_CERT,
-                        },                              
-                    }
-                }
+            "USER": os.getenv("DB_USER", ""),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("DB_PORT", "5432"),
+            "CONN_MAX_AGE": 60,  # keep-alive
+            "OPTIONS": {},       # add sslmode in prod, e.g., {"sslmode": "require"}
+        }
+    }
 else:
     DATABASES = {
         "default": {
